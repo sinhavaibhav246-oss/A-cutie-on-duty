@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Little Game for You 🤍</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #ffe6f0, #e0f7fa);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* floating sparkles */
+    .sparkle {
+        position: absolute;
+        font-size: 14px;
+        opacity: 0.6;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 1;
+        }
+    }
+
+    h1 {
+        color: #ff5c8a;
+        margin-bottom: 25px;
+    }
+
+    .container {
+        display: flex;
+        gap: 25px;
+    }
+
+    .box {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(145deg, #ff8fab, #ff5d8f);
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        cursor: pointer;
+        animation: bounce 2s infinite;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    .box:hover {
+        transform: scale(1.12);
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+
+    .message {
+    display: none;
+    margin-top: 30px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(6px);
+    padding: 26px;
+    border-radius: 25px;
+    max-width: 330px;
+    max-height: 60vh;          
+    overflow-y: auto;          
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    animation: pop 0.6s ease-in-out;
+}
+
+    @keyframes pop {
+        from { transform: scale(0.85); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .retry {
+        color: #ff5c8a;
+        font-size: 18px;
+    }
+
+    p {
+        color: #555;
+        line-height: 1.5;
+    }
+.message::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message::-webkit-scrollbar-thumb {
+    background: #ff8fab;
+    border-radius: 10px;
+}
+
+body.night .message::-webkit-scrollbar-thumb {
+    background: #8a5cff;
+}
+
+.toggle {
+    background: rgba(255,255,255,0.8);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+body.night {
+    background: radial-gradient(circle at top, #1b1f3b, #0b0d1a);
+}
+
+body.night h1 {
+    color: #ffd6e8;
+}
+
+body.night .box {
+    background: linear-gradient(145deg, #8a5cff, #ff6fb1);
+}
+
+body.night .message {
+    background: rgba(20,20,40,0.95);
+}
+
+body.night p,
+body.night h2 {
+    color: #f2f2f2;
+}
+
+body.night .toggle {
+    background: rgba(40,40,70,0.9);
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Pick a box 🎁</h1>
+<button class="toggle" onclick="toggleMode()">🌙 Night mode</button>
+
+<div class="container">
+    <div class="box" onclick="openBox(0)">🎁</div>
+    <div class="box" onclick="openBox(1)">🎁</div>
+    <div class="box" onclick="openBox(2)">🎁</div>
+    <div class="box" onclick="openBox(3)">🎁</div>
+    <div class="box" onclick="openBox(4)">🎁</div>
+    <div class="box" onclick="openBox(5)">🎁</div>
+</div>
+
+<div class="message" id="result"></div>
+
+<script>
+    /* sparkles */
+   const emojis = ["✨", "🤍", "🌸", "💕", "⭐"];
+
+for (let i = 0; i < 30; i++) {
+    let e = document.createElement("div");
+    e.className = "sparkle";
+    e.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (8 + Math.random() * 6) + "s";
+    e.style.fontSize = (12 + Math.random() * 10) + "px";
+    document.body.appendChild(e);
+}
+    const secretBox = Math.floor(Math.random() * 6);
+
+    const wrongMessages = [
+        "Almost! Try again, cutie 🤍",
+        "Not this one… but you’re getting warmer 😌",
+        "Oopsie! One more try, sweetheart 💕",
+        "Nopeee… but your smile is already winning 🌸",
+        "Hehe, not here! Try another box 🫶"
+    ];
+
+    function openBox(index) {
+        const result = document.getElementById("result");
+        result.style.display = "block";
+
+        if(index === secretBox) {
+            result.innerHTML = `
+                <h2>Hey Yukti 🤍</h2>
+                <p>
+You found it ✨  
+And I hope this tiny moment made things feel a little lighter.
+<br><br>
+
+You don’t have to rush.  
+You don’t have to pretend.  
+I know things are tougher than usual, but I believe they’ll get better with time.
+<br><br>
+
+I want to see you happy in life, and I’ll do whatever I can for that.  
+I love you, and somehow I keep falling for you all over again 🤍
+<br><br>
+
+I may be a little mess, but this mess is yours 😂  
+When things get tough, just know I’m there for you —  
+maybe not with solutions, but always with safety and love.
+<br><br>
+
+You deserve all the love in the world.  
+I’m right here — always 🌷
+</p>
+            `;
+        } else {
+            const msg = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+            result.innerHTML = `
+                <p class="retry">${msg}</p>
+            `;
+        }
+    }
+function toggleMode() {
+    document.body.classList.toggle("night");
+
+    const btn = document.querySelector(".toggle");
+    if (document.body.classList.contains("night")) {
+        btn.innerText = "☀️ Day mode";
+    } else {
+        btn.innerText = "🌙 Night mode";
+    }
+}
+
+</script>
+
+</body>
+</html>
